@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlowGen 使用说明</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:#f1f5f9;color:#0f172a;line-height:1.7}
+  .wrap{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+  .hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:18px;padding:28px 26px;margin-bottom:22px}
+  .hero h1{font-size:26px;margin-bottom:6px}
+  .hero p{opacity:.92;font-size:14px}
+  .hero a{display:inline-block;margin-top:16px;background:#fff;color:#2563eb;text-decoration:none;font-weight:600;font-size:14px;padding:9px 18px;border-radius:10px}
+  .card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+  .card h2{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:'';width:4px;height:16px;border-radius:2px;background:#2563eb}
+  ul{list-style:none}
+  li{padding:4px 0 4px 18px;position:relative;font-size:14px;color:#334155}
+  li::before{content:'·';position:absolute;left:4px;color:#94a3b8;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eef2f7}
+  th{color:#64748b;font-weight:600;background:#f8fafc}
+  kbd{display:inline-block;font-family:inherit;font-size:12px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 6px;color:#334155}
+  .note{font-size:13px;color:#64748b;background:#f8fafc;border-left:3px solid #cbd5e1;border-radius:0 8px 8px 0;padding:10px 14px}
+  .tag{display:inline-block;font-size:11px;background:#eff6ff;color:#2563eb;border-radius:6px;padding:2px 8px;margin-right:6px}
+  footer{text-align:center;font-size:12px;color:#94a3b8;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>FlowGen · 拖拽式流程图</h1>
+    <p>纯前端、单文件、零依赖。拖形状、拉连线、双击改字，人人都能快速画流程图。</p>
+    <a href="index.html">打开 FlowGen →</a>
+  </div>
+
+  <div class="card">
+    <h2>快速上手</h2>
+    <ul>
+      <li>从左侧「形状」拖到画布，或直接点击形状添加到画布中央。</li>
+      <li>双击节点编辑文字；编辑时选中部分文字，可用左侧 B / I / 颜色 / 字体做局部样式。</li>
+      <li>选中节点后，从节点边缘的蓝色圆点拖出连线，松手到目标节点即可连接。</li>
+      <li>连线端点会固定在你拖出的那条边上，移动节点不会自动改变连接方向。</li>
+      <li>选中连线，可在左侧「连线样式」切换 智能 / 曲线 / 直线 / 折线，并调整箭头、颜色、粗细、虚线。</li>
+      <li>「智能」连线会自动绕开节点框，从空白处穿行。</li>
+      <li>判断框（菱形）会自动带出「是 / 否」两条分支，拖动端点可自由移动、接到其他节点。</li>
+      <li>「直线 / 曲线 / 箭头」是独立图形，选中后拖动两端端点可 360° 旋转和伸缩。</li>
+      <li>顶部「画布」可新建多个画布并切换，内容会自动保存在浏览器本地。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>常用操作</h2>
+    <table>
+      <tr><th>操作</th><th>方式</th></tr>
+      <tr><td>撤销 / 重做</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Shift+Z</kbd></td></tr>
+      <tr><td>复制 / 粘贴 / 快速复制</td><td><kbd>Ctrl+C</kbd> / <kbd>Ctrl+V</kbd> / <kbd>Ctrl+D</kbd></td></tr>
+      <tr><td>全选 / 删除</td><td><kbd>Ctrl+A</kbd> / <kbd>Delete</kbd></td></tr>
+      <tr><td>框选多个</td><td>空白处拖拽</td></tr>
+      <tr><td>多选加选</td><td><kbd>Shift</kbd> 或 <kbd>Ctrl</kbd> 点选</td></tr>
+      <tr><td>平移画布</td><td>空格 + 拖动，或鼠标中键拖动</td></tr>
+      <tr><td>缩放</td><td>鼠标滚轮，或顶部 + / −</td></tr>
+      <tr><td>编辑换行</td><td><kbd>Alt+Enter</kbd> 或 <kbd>Shift+Enter</kbd></td></tr>
+      <tr><td>保存 / 分享 / 导入</td><td>顶部「保存」「复制分享码」「导入」「新页面打开」</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>分享给别人</h2>
+    <p style="font-size:14px;color:#334155;margin-bottom:8px">方式一：直接发送 <code>index.html</code> 文件，对方用浏览器打开即可使用。</p>
+    <p style="font-size:14px;color:#334155;margin-bottom:8px">方式二：把 <code>index.html</code> 上传到任意静态托管（Netlify Drop、GitHub Pages、Cloudflare Pages、Gitee Pages、腾讯云 COS 等），得到一个网址，别人点开链接就能用。</p>
+    <div class="note">当前为纯前端版本：数据保存在每个人自己的浏览器本地存储中，彼此不同步；清除浏览器数据或更换设备后不会保留。分享码和导入导出可用于在设备间传递单个画布。</div>
+  </div>
+
+  <div class="card">
+    <h2>导出</h2>
+    <ul>
+      <li>顶部「导出 SVG」得到可无限放大的矢量图；「导出 PNG」得到 2 倍清晰度图片。</li>
+      <li>导出的图片只包含画布内容，不含操作界面和辅助线。</li>
+    </ul>
+  </div>
+
+  <footer>FlowGen · 单文件离线可用 · 无需联网</footer>
+</div>
+<div style="position:fixed;bottom:8px;left:0;width:100%;text-align:center;z-index:99999;pointer-events:none;"><span style="display:inline-block;background:rgba(255,255,255,0.9);padding:4px 12px;border-radius:4px;font-size:12px;color:#888;">内容由AI生成</span></div></body>
+</html>
